@@ -21,17 +21,19 @@ function toPoints(data) {
 
 const data = toPoints(arrarr)
 
-function findPoint(x, y, points) {
-  return points.find((e) => e.x === x && e.y === y);
+function findPoint(x, y, coords) {
+  return coords.has(`${x},${y}`)
 }
 
 function p1(points) {
   let counter = 0;
+  //set for faster checking
+  const coords = new Set(data.map(e => `${e.x},${e.y}`));
   for(const p1 of points) {
     for(const p2 of points) {
       if(!(p1.y === p2.y)|| p2.x <= p1.x) continue;
       const dist = p2.x - p1.x
-      if(findPoint(p1.x, p1.y+dist, points) && findPoint(p2.x, p2.y+dist, points)) counter++;
+      if(findPoint(p1.x, p1.y+dist, coords) && findPoint(p2.x, p2.y+dist, coords)) counter++;
     }
   }
   return counter;
@@ -39,13 +41,15 @@ function p1(points) {
 
 function p2(points) {
   let counter = 0;
+  //set for faster checking
+  const coords = new Set(data.map(e => `${e.x},${e.y}`));
   for(const p1 of points) {
     for(const p2 of points) {
       if(p2.x <= p1.x || p2.y < p1.y) continue;
       const distx = p2.x - p1.x;
       const disty = p2.y - p1.y;
-      const p3 = findPoint(p2.x-disty, p2.y+distx, points);
-      const p4 = findPoint(p1.x-disty, p1.y+distx, points);
+      const p3 = findPoint(p2.x-disty, p2.y+distx, coords);
+      const p4 = findPoint(p1.x-disty, p1.y+distx, coords);
       if(p3 && p4) counter++;
     }
   }
